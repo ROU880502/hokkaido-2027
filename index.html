@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北海道 8 天 7 夜冬日之旅｜2027/1/9–1/16</title>
+  <meta name="description" content="北海道 8 天 7 夜冬日互動式行程表：札幌、小樽、旭川美瑛、登別，含美食口袋名單、百貨品牌清單、重要訂位提醒與 Google 地圖一鍵導航。" />
+
+  <!-- Open Graph tags for LINE / social share previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="❄️ 北海道 8 天 7 夜冬日之旅（1/9–1/16）" />
+  <meta property="og:description" content="點開查看每日行程、訂位時間、Google 地圖導航、美食清單與必逛百貨品牌攻略！" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top-row">
+        <span class="countdown-badge" id="countdownBadge">❄️ 2027/01/09 出發</span>
+        <div class="hero-actions">
+          <button type="button" class="icon-pill-btn" id="snowToggleBtn">❄️ 飄雪開</button>
+          <button type="button" class="icon-pill-btn primary" id="shareBtn">🔗 分享給旅伴</button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">北海道 8 天 7 夜冬日之旅</h1>
+      <p class="hero-subtitle">2027/01/09（六）— 01/16（六）・札幌・小樽・旭川美瑛・登別</p>
+
+      <div class="flight-strip">
+        <div class="flight-chip">
+          <span class="flight-icon" aria-hidden="true">🛫</span>
+          <div>
+            <span class="flight-label">去程航班・1/9（六）</span>
+            <span class="flight-time">06:15 起飛 → 11:00 抵達（新千歲）</span>
+          </div>
+        </div>
+        <div class="flight-chip">
+          <span class="flight-icon" aria-hidden="true">🛬</span>
+          <div>
+            <span class="flight-label">回程航班・1/16（六）</span>
+            <span class="flight-time">15:20 出發 → 18:55 抵達</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="top-nav-wrap">
+    <nav class="top-nav" aria-label="主要導覽">
+      <button type="button" class="nav-tab is-active" data-tab="itinerary">📅 每日行程</button>
+      <button type="button" class="nav-tab" data-tab="cuisine">🍜 美食清單</button>
+      <button type="button" class="nav-tab" data-tab="shopping">🛍️ 購物攻略</button>
+      <button type="button" class="nav-tab" data-tab="overview">🗺️ 景點＆訂位總覽</button>
+    </nav>
+  </div>
+
+  <main class="main">
+    <!-- Tab 1: Itinerary -->
+    <section class="tab-panel is-active" id="panel-itinerary" aria-label="每日行程">
+      <div class="day-bar-wrap">
+        <div class="day-pills" id="dayPills"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="itSearch" class="search-input" placeholder="搜尋行程、餐廳、商場或品牌（例如：大黑屋、SHIRO、湯咖哩）" />
+          <button type="button" class="clear-search-btn" id="itSearchClear" aria-label="清除搜尋">✕</button>
+        </div>
+        <div class="filter-chips" id="itFilterChips">
+          <button type="button" class="filter-chip is-active" data-cat="all">全部</button>
+          <button type="button" class="filter-chip" data-cat="alert">⭐ 訂位 / 提醒</button>
+          <button type="button" class="filter-chip" data-cat="food">🍜 美食</button>
+          <button type="button" class="filter-chip" data-cat="spot">🏔️ 景點 / 一日遊</button>
+          <button type="button" class="filter-chip" data-cat="shopping">🛍️ 購物</button>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-meta">
+          <span id="progressText">Day 1 完成進度</span>
+          <span class="progress-count" id="progressCount">0 / 0（0%）</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="itineraryContainer"></div>
+    </section>
+
+    <!-- Tab 2: Cuisine -->
+    <section class="tab-panel" id="panel-cuisine" aria-label="美食清單">
+      <div class="toolbar">
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="cuisineSearch" class="search-input" placeholder="搜尋拉麵、湯咖哩、聖代或海鮮…" />
+          <button type="button" class="clear-search-btn" id="cuisineSearchClear" aria-label="清除搜尋">✕</button>
+        </div>
+        <div class="filter-chips" id="cuisineChips"></div>
+      </div>
+      <div class="card-grid" id="cuisineGrid"></div>
+    </section>
+
+    <!-- Tab 3: Shopping -->
+    <section class="tab-panel" id="panel-shopping" aria-label="購物攻略">
+      <div class="section-heading">
+        <h2>🛍️ 札幌百貨與地下街品牌清單</h2>
+      </div>
+      <p style="margin: -6px 0 14px; font-size: 0.87rem; color: var(--ink-muted);">
+        點擊品牌標籤即可標記想逛／已買（會自動與「每日行程」內的展開抽屜同步），也可以自己新增想買的東西！
+      </p>
+      <div class="card-grid" id="shoppingGrid"></div>
+    </section>
+
+    <!-- Tab 4: Overview & Spots -->
+    <section class="tab-panel" id="panel-overview" aria-label="景點與訂位總覽">
+      <div class="alerts-box">
+        <div class="section-heading" style="margin: 0;">
+          <h2>⭐ 重要訂位與時間提醒</h2>
+        </div>
+        <div class="alert-grid" id="alertsGrid"></div>
+      </div>
+
+      <div class="section-heading">
+        <h2>🗺️ 景點筆記與行程備案</h2>
+      </div>
+      <div class="toolbar">
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="spotSearch" class="search-input" placeholder="搜尋小樽、美瑛、洞爺湖或備案筆記…" />
+        </div>
+      </div>
+      <div class="card-grid" id="spotsGrid"></div>
+
+      <div class="memo-card">
+        <div class="section-heading" style="margin: 0;">
+          <h2>📝 旅伴個人備忘錄</h2>
+        </div>
+        <p style="margin: 4px 0 0; font-size: 0.83rem; color: var(--ink-light);">
+          這裡的紀錄、打勾狀態與購物標記都會保存在各自的手機瀏覽器中（不會覆蓋別人的紀錄）。
+        </p>
+        <textarea id="tripMemo" class="memo-textarea" placeholder="記下飯店地址、保險單號、集合地點或要幫親友代買的東西…"></textarea>
+        <div class="memo-footer">
+          <span id="memoStatus" style="font-size: 0.8rem; color: var(--ink-light);">本機自動儲存</span>
+          <button type="button" class="danger-btn" id="resetStateBtn">重設所有本機紀錄</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ❄️ 北海道 8 天 7 夜冬日之旅・祝旅途平安順利、美食吃好吃滿！
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
