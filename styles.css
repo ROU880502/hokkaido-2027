@@ -84,11 +84,15 @@ textarea {
 .hero {
   position: relative;
   background:
-    radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.32), transparent 44%),
-    radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.25), transparent 42%),
-    linear-gradient(135deg, #0f172a 0%, #163052 52%, #0c4a6e 100%);
+    linear-gradient(
+      115deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(15, 23, 42, 0.44) 50%,
+      rgba(12, 74, 110, 0.36) 100%
+    ),
+    url("./hero-hokkaido.jpg") center 58% / cover no-repeat;
   color: #f8fafc;
-  padding: 28px 16px 24px;
+  padding: 36px 16px 32px;
   overflow: hidden;
 }
 
@@ -126,9 +130,9 @@ textarea {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.42);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -147,8 +151,8 @@ textarea {
   min-height: 38px;
   padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(15, 23, 42, 0.38);
   color: #f8fafc;
   font-size: 0.82rem;
   font-weight: 600;
@@ -182,12 +186,14 @@ textarea {
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.01em;
+  text-shadow: 0 2px 14px rgba(15, 23, 42, 0.65);
 }
 
 .hero-subtitle {
   margin: 8px 0 0;
-  color: rgba(241, 245, 249, 0.86);
+  color: rgba(241, 245, 249, 0.92);
   font-size: clamp(0.92rem, 2.4vw, 1.04rem);
+  text-shadow: 0 1px 8px rgba(15, 23, 42, 0.65);
 }
 
 .flight-strip {
@@ -203,9 +209,9 @@ textarea {
   gap: 10px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.42);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  backdrop-filter: blur(10px);
 }
 
 .flight-icon {
@@ -1257,7 +1263,7 @@ textarea {
 /* Mobile polish */
 @media (max-width: 520px) {
   .hero {
-    padding: 20px 14px 20px;
+    padding: 26px 14px 24px;
   }
 
   .day-bar-wrap {
