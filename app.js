@@ -244,6 +244,7 @@
       item.slot,
       item.title,
       item.note,
+      item.openHours,
       item.timeNote,
       item.suggestedTime,
       item.stayDuration,
@@ -338,6 +339,7 @@
                   <span class="slot-pill">${escapeHTML(item.slot)}</span>
                   ${item.suggestedTime ? `<span class="meta-pill schedule">🕒 ${escapeHTML(item.suggestedTime)}</span>` : ""}
                   ${item.stayDuration ? `<span class="meta-pill stay">⏱️ ${escapeHTML(item.stayDuration)}</span>` : ""}
+                  ${item.openHours ? `<span class="meta-pill hours">🏪 營業 ${escapeHTML(item.openHours)}</span>` : ""}
                   ${item.timeNote && !item.suggestedTime?.includes(item.timeNote) ? `<span class="meta-pill time">⏰ ${escapeHTML(item.timeNote)}</span>` : ""}
                   ${item.walkNote ? `<span class="meta-pill walk">🚶 ${escapeHTML(item.walkNote)}</span>` : ""}
                 </div>

@@ -869,9 +869,15 @@ textarea {
   color: #0f766e;
 }
 
-.meta-pill.time {
-  background: var(--amber-soft);
+.meta-pill.hours {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
   color: #92400e;
+}
+
+.meta-pill.time {
+  background: #ffedd5;
+  color: #9a3412;
 }
 
 .meta-pill.walk {
