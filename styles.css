@@ -203,6 +203,49 @@ textarea {
   margin-top: 18px;
 }
 
+.flight-chip.is-hotel {
+  border-color: rgba(253, 186, 116, 0.55);
+  background: rgba(67, 20, 7, 0.45);
+}
+
+.flight-chip.is-hotel .flight-label {
+  color: #fed7aa;
+}
+
+.hotel-chip-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: rgba(241, 245, 249, 0.85);
+}
+
+.hotel-chip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.hotel-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 186, 116, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff7ed;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hotel-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
 .flight-chip {
   display: flex;
   align-items: center;
@@ -599,7 +642,57 @@ textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
+}
+
+.commute-bridge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 5px 0 5px 24px;
+}
+
+.commute-bridge::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-left: 2px dashed #cbd5e1;
+}
+
+.commute-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--border);
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.commute-pill.is-walk {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.commute-pill.is-transit {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.commute-pill.is-bus {
+  background: #ecfeff;
+  border-color: #a5f3fc;
+  color: #0e7490;
 }
 
 .it-card {
@@ -637,6 +730,12 @@ textarea {
 .it-card.cat-flight {
   border-left-color: var(--flight);
   background: #f8fafc;
+}
+
+.it-card.cat-hotel {
+  border-color: #fed7aa;
+  border-left: 5px solid #ea580c;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 72%);
 }
 
 .it-card.is-reserved {
@@ -752,6 +851,22 @@ textarea {
 .cat-tour .slot-pill {
   background: var(--tour-soft);
   color: #155e75;
+}
+
+.cat-hotel .slot-pill {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.meta-pill.schedule {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Outfit", "Noto Sans TC", sans-serif;
+}
+
+.meta-pill.stay {
+  background: #ccfbf1;
+  color: #0f766e;
 }
 
 .meta-pill.time {
@@ -1108,6 +1223,48 @@ textarea {
   padding: 16px;
   margin-bottom: 22px;
   box-shadow: var(--shadow-sm);
+}
+
+.hotel-card {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffffff 72%);
+  border: 1px solid #fed7aa;
+  border-left: 5px solid #ea580c;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hotel-card-name {
+  margin: 4px 0 2px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #9a3412;
+}
+
+.hotel-card-jp {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.hotel-station-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.hotel-station-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffedd5;
+  color: #9a3412;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .alert-grid {

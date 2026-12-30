@@ -240,7 +240,19 @@
     if (!query) return true;
     const q = query.toLowerCase();
     const mallBrands = item.mallKey ? getBrandList(item.mallKey).map((b) => b.name).join(" ") : "";
-    const hay = [item.slot, item.title, item.note, item.timeNote, item.walkNote, item.address, mallBrands]
+    const hay = [
+      item.slot,
+      item.title,
+      item.note,
+      item.timeNote,
+      item.suggestedTime,
+      item.stayDuration,
+      item.commute ? item.commute.text : "",
+      item.walkNote,
+      item.address,
+      item.category === "hotel" ? "飯店 住宿 hotel check-in" : "",
+      mallBrands,
+    ]
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
@@ -307,8 +319,13 @@
 
           const drawerOpen = Boolean(ui.openDrawers[item.id]);
           const mallProg = item.mallKey ? getMallProgress(item.mallKey) : null;
+          const commuteHtml = item.commute
+            ? `<div class="commute-bridge">
+                <span class="commute-pill is-${escapeHTML(item.commute.mode)}">${escapeHTML(item.commute.text)}</span>
+              </div>`
+            : "";
 
-          return `
+          return `${commuteHtml}
           <article class="${classes}">
             ${item.reserved ? `<div class="reserved-banner">⭐ ${escapeHTML(item.reservedLabel || "重要訂位")}</div>` : ""}
             <div class="it-row">
@@ -319,7 +336,9 @@
               <div class="it-content">
                 <div class="it-meta">
                   <span class="slot-pill">${escapeHTML(item.slot)}</span>
-                  ${item.timeNote ? `<span class="meta-pill time">⏰ ${escapeHTML(item.timeNote)}</span>` : ""}
+                  ${item.suggestedTime ? `<span class="meta-pill schedule">🕒 ${escapeHTML(item.suggestedTime)}</span>` : ""}
+                  ${item.stayDuration ? `<span class="meta-pill stay">⏱️ ${escapeHTML(item.stayDuration)}</span>` : ""}
+                  ${item.timeNote && !item.suggestedTime?.includes(item.timeNote) ? `<span class="meta-pill time">⏰ ${escapeHTML(item.timeNote)}</span>` : ""}
                   ${item.walkNote ? `<span class="meta-pill walk">🚶 ${escapeHTML(item.walkNote)}</span>` : ""}
                 </div>
                 <h3 class="it-title">${escapeHTML(item.title)}</h3>
@@ -480,11 +499,34 @@
       .join("");
   }
 
-  // Render Overview (Highlights + Spots + Memo)
+  // Render Overview (Hotel + Highlights + Spots + Memo)
   function renderOverview() {
+    const hotelWrap = document.getElementById("hotelOverviewCard");
     const alertsWrap = document.getElementById("alertsGrid");
     const spotsWrap = document.getElementById("spotsGrid");
     const memoEl = document.getElementById("tripMemo");
+
+    if (hotelWrap && DATA.meta.hotel) {
+      const h = DATA.meta.hotel;
+      hotelWrap.innerHTML = `
+      <div class="hotel-card">
+        <div class="section-heading" style="margin: 0 0 6px;">
+          <h2>🏨 住宿飯店資訊</h2>
+          <span class="badge backup">1/9–1/16 共 7 晚</span>
+        </div>
+        <h3 class="hotel-card-name">${escapeHTML(h.name)}</h3>
+        <p class="hotel-card-jp">${escapeHTML(h.jpName)}</p>
+        <div class="it-address">📍 ${escapeHTML(h.address)}<br /><span style="font-weight: 500; color: var(--ink-muted);">${escapeHTML(h.enAddress)}</span></div>
+        <div class="hotel-station-chips">
+          ${(h.stations || []).map((st) => `<span class="hotel-station-chip">${escapeHTML(st)}</span>`).join("")}
+        </div>
+        <div class="it-actions">
+          <a class="action-btn" href="${mapUrl(h.mapQuery)}" target="_blank" rel="noopener">📍 地圖導航</a>
+          <button type="button" class="action-btn copy-btn" data-action="copy-text" data-copy="${escapeHTML(h.address)}">📋 複製日文地址</button>
+          <button type="button" class="action-btn" data-action="copy-text" data-copy="${escapeHTML(h.name)}">📋 複製飯店名</button>
+        </div>
+      </div>`;
+    }
 
     if (alertsWrap) {
       alertsWrap.innerHTML = DATA.highlights
